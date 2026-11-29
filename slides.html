@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>簡報美編入門</title>
+<style>
+  /* ===== 品牌 token（只能用 config/brand.yaml 的值） ===== */
+  :root{
+    --bg:#FFFFFF; --heading:#333333; --text:#696969;
+    --accent:#EE7954; --accent-text:#C9532F; --block:#E5E5E5;
+    --radius:10.67px;            /* 8pt */
+    --margin:64px;               /* page_margin 48pt */
+    --title:56px;                /* 42pt */
+    --sub:40px;                  /* 30pt */
+    --body:37.33px;              /* 28pt */
+    --body-min:32px;             /* 24pt */
+    --caption:21.33px;           /* 16pt */
+    --font:"Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);font-family:var(--font);color:var(--text)}
+  body{display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+  .deck{position:relative;width:1280px;height:720px;transform-origin:center center}
+  section.slide{position:absolute;inset:0;width:1280px;height:720px;overflow:hidden;
+    background:var(--bg);padding:var(--margin);display:none}
+  section.slide.active{display:block}
+  h1{font-size:var(--title);font-weight:700;color:var(--heading);line-height:1.2}
+  h2{font-size:var(--sub);font-weight:700;color:var(--heading);line-height:1.3}
+  p,li{font-size:var(--body);line-height:1.4}
+  .source{position:absolute;left:var(--margin);bottom:var(--margin);font-size:var(--caption);color:var(--text)}
+  .page-no{position:absolute;right:var(--margin);bottom:var(--margin);font-size:var(--caption);color:var(--text)}
+  /* 錯誤示意的標示：灰階，放在示意圖上方 */
+  .wrong-label,.demo-label{font-size:var(--body-min);font-weight:700;color:var(--heading)}
+
+
+  /* ===== 本份簡報的版面 ===== */
+  svg{fill:none;stroke:none;display:block}
+  .rule{font-size:var(--body);font-weight:700;color:var(--heading);margin-top:16px}
+  .why{font-size:var(--body-min)}
+  .rows{position:absolute;left:64px;right:64px;top:160px;display:flex;flex-direction:column;gap:16px}
+  .row{height:128px;background:var(--block);border-radius:var(--radius);display:flex;align-items:center;padding:0 32px}
+  .rows.four{gap:12px}
+  .rows.four .row{height:100px}
+  .rows.four h2{line-height:1.15}
+  .num{font-size:var(--title);font-weight:700;color:var(--accent-text);width:104px;flex:none}
+  .tx{flex:1}
+  .tx p{font-size:var(--body-min);line-height:1.25}
+  .mini{flex:none;width:200px}
+  .pair{position:absolute;left:64px;right:64px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+  .stage{background:var(--bg);border:1.33px solid var(--block);border-radius:var(--radius);margin:8px 0;height:208px;overflow:hidden}
+  .stage p{font-size:var(--body-min);line-height:1.3}
+  .in{padding:12px 32px}
+  .t{font-size:var(--sub)!important;font-weight:700;color:var(--heading)}
+  .k{background:var(--block);border-radius:var(--radius);padding:4px 16px;margin:8px -16px}
+  .k p{font-weight:700;color:var(--heading)}
+  .item{display:flex;align-items:center;gap:16px}
+  .item p{font-size:var(--body-min)}
+  .item svg{flex:none}
+
+  /* ===== 檢查模式：?check=1 時全部頁面垂直排列、原尺寸 ===== */
+  body.check{display:block;overflow:visible;min-height:0}
+  body.check .deck{transform:none!important;height:auto;width:1280px}
+  body.check section.slide{display:block;position:relative;inset:auto}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <section class="slide" data-kind="cover" data-sources="config/brand.yaml" style="background:var(--accent)">
+    <h1 style="margin-top:232px">簡報美編入門</h1>
+    <p style="margin-top:32px;color:var(--heading)">寫給第一次學簡報設計的你</p>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/visual-hierarchy.md,wiki/principles/whitespace-proximity.md,wiki/principles/consistency-repetition.md">
+    <h1>美編能幫你做到什麼</h1>
+<div class="rows">
+<div class="row"><div class="num"><span class="no-num">01</span></div><div class="tx"><h2>讓重點凸顯</h2><p>弱化非重點，重點才會被凸顯出來</p></div></div>
+<div class="row"><div class="num"><span class="no-num">02</span></div><div class="tx"><h2>看出誰和誰同組</h2><p>距離就是關係：靠近＝同組，拉開＝不同組</p></div></div>
+<div class="row"><div class="num"><span class="no-num">03</span></div><div class="tx"><h2>整份風格統一</h2><p>風格不一，看起來會像不同人拼湊的</p></div></div>
+</div>
+    <p class="source">來源：視覺層級與降噪、留白與親密、一致與重複</p>
+    <span class="page-no">2</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/visual-hierarchy.md,wiki/components/callout-box.md">
+    <h1>讓重點先被看到</h1>
+<p class="rule">用大小、粗細、深淺做出差異，強調用粗體</p><p class="why">為什麼：弱化非重點，重點才會凸顯</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><div class="in"><p class="t">社團月報</p><div class="k"><p>本月出席增加</p></div><p>場地與上月相同</p></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>標題最大，重點有淡色底框</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><div class="in"><div style="border:4px solid var(--heading);padding:2px 12px;margin-bottom:8px;"><p style="font-weight:700;color:var(--heading);text-decoration:underline">社團月報</p></div><div style="border:4px solid var(--heading);padding:2px 12px;margin-bottom:8px;"><p style="font-weight:700;color:var(--heading);text-decoration:underline">本月出席增加</p></div><div style="border:4px solid var(--heading);padding:2px 12px;margin-bottom:8px;"><p style="font-weight:700;color:var(--heading);text-decoration:underline">場地與上月相同</p></div></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>每一項都加粗框、底線</p></div></div>
+</div>
+    <p class="source">來源：視覺層級與降噪、重點框</p>
+    <span class="page-no">3</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/color-allocation.md">
+    <h1>強調色只留給重點</h1>
+<p class="rule">強調色只用在最想讓觀眾先看到的元素</p><p class="why">為什麼：強調色用在越多地方就越無效</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="32" y="22" width="300" height="28" fill="var(--block)" /><rect x="32" y="66" width="460" height="28" fill="var(--accent)" /><rect x="32" y="110" width="240" height="28" fill="var(--block)" /><rect x="32" y="154" width="360" height="28" fill="var(--block)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>只有一條用強調色</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="32" y="22" width="300" height="28" fill="var(--accent)" /><rect x="32" y="66" width="460" height="28" fill="var(--accent)" /><rect x="32" y="110" width="240" height="28" fill="var(--accent)" /><rect x="32" y="154" width="360" height="28" fill="var(--accent)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>每一條都用強調色</p></div></div>
+</div>
+    <p class="source">來源：配色分配與背景</p>
+    <span class="page-no">4</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/alignment-grid.md">
+    <h1>把元素對齊格線</h1>
+<p class="rule">把畫面想成方格紙，元素貼齊格線，不憑目測</p><p class="why">為什麼：差幾個像素沒對齊，觀眾會下意識覺得亂</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><path d="M15 14v176M59 14v176M103 14v176M147 14v176M191 14v176M235 14v176M279 14v176M323 14v176M367 14v176M411 14v176M455 14v176M499 14v176M543 14v176M15 14h528M15 58h528M15 102h528M15 146h528M15 190h528" stroke="var(--block)" stroke-width="1.33"/><rect x="59" y="14" width="264" height="44" fill="var(--heading)" /><rect x="59" y="102" width="132" height="88" fill="var(--text)" /><rect x="235" y="102" width="132" height="88" fill="var(--text)" /><rect x="411" y="102" width="132" height="88" fill="var(--text)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>每個方塊都貼齊格線</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><path d="M15 14v176M59 14v176M103 14v176M147 14v176M191 14v176M235 14v176M279 14v176M323 14v176M367 14v176M411 14v176M455 14v176M499 14v176M543 14v176M15 14h528M15 58h528M15 102h528M15 146h528M15 190h528" stroke="var(--block)" stroke-width="1.33"/><rect x="76" y="26" width="264" height="44" fill="var(--heading)" /><rect x="46" y="96" width="132" height="88" fill="var(--text)" /><rect x="252" y="112" width="132" height="88" fill="var(--text)" /><rect x="402" y="84" width="132" height="88" fill="var(--text)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>每個方塊都偏離格線</p></div></div>
+</div>
+    <p class="source">來源：對齊與網格</p>
+    <span class="page-no">5</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/whitespace-proximity.md">
+    <h1>用距離表示關係</h1>
+<p class="rule">相關的靠近、不相關的拉開，四周保留留白</p><p class="why">為什麼：靠近＝同組，拉開＝不同組</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="64" y="36" width="160" height="36" fill="var(--text)" /><rect x="64" y="84" width="160" height="36" fill="var(--text)" /><rect x="64" y="132" width="160" height="36" fill="var(--text)" /><rect x="333" y="36" width="160" height="36" fill="var(--text)" /><rect x="333" y="84" width="160" height="36" fill="var(--text)" /><rect x="333" y="132" width="160" height="36" fill="var(--text)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>組內間距小於組與組之間</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="0" y="0" width="178" height="96" fill="var(--text)" /><rect x="0" y="108" width="178" height="96" fill="var(--text)" /><rect x="190" y="0" width="178" height="96" fill="var(--text)" /><rect x="190" y="108" width="178" height="96" fill="var(--text)" /><rect x="380" y="0" width="178" height="96" fill="var(--text)" /><rect x="380" y="108" width="178" height="96" fill="var(--text)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>處處等距，塞滿到邊</p></div></div>
+</div>
+    <p class="source">來源：留白與親密</p>
+    <span class="page-no">6</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/consistency-repetition.md">
+    <h1>全份用同一套規格</h1>
+<p class="rule">全份用同一套字型、顏色、邊界、標題字級</p><p class="why">為什麼：風格不一，看起來像不同人拼湊的</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="20" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="36" y="60.2" style="font-size:var(--body-min);font-weight:700;fill:var(--heading)">標題</text><rect x="36" y="112" width="128" height="12" fill="var(--block)" /><rect x="36" y="136" width="128" height="12" fill="var(--block)" /><rect x="198" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="214" y="60.2" style="font-size:var(--body-min);font-weight:700;fill:var(--heading)">標題</text><rect x="214" y="112" width="128" height="12" fill="var(--block)" /><rect x="214" y="136" width="128" height="12" fill="var(--block)" /><rect x="376" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="392" y="60.2" style="font-size:var(--body-min);font-weight:700;fill:var(--heading)">標題</text><rect x="392" y="112" width="128" height="12" fill="var(--block)" /><rect x="392" y="136" width="128" height="12" fill="var(--block)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>每頁邊界、標題字級相同</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><svg width="557" height="205" viewBox="0 0 557 205"><rect x="20" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="36" y="60.2" style="font-size:var(--body-min);font-weight:700;fill:var(--heading)">標題</text><rect x="36" y="112" width="128" height="12" fill="var(--block)" /><rect x="36" y="136" width="128" height="12" fill="var(--block)" /><rect x="198" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="202" y="69.3" style="font-size:var(--title);font-weight:700;fill:var(--heading)">標題</text><rect x="202" y="112" width="152" height="12" fill="var(--block)" /><rect x="202" y="136" width="152" height="12" fill="var(--block)" /><rect x="376" y="16" width="160" height="172" fill="var(--bg)" stroke="var(--text)" stroke-width="1.33"/><text x="416" y="91.2" style="font-size:var(--sub);font-weight:700;fill:var(--heading)">標題</text><rect x="416" y="112" width="80" height="12" fill="var(--block)" /><rect x="416" y="136" width="80" height="12" fill="var(--block)" /></svg></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>每頁邊界、標題字級不同</p></div></div>
+</div>
+    <p class="source">來源：一致與重複</p>
+    <span class="page-no">7</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/typography.md,wiki/layouts/side-by-side-contrast.md">
+    <h1>中文簡報用無襯線字體</h1>
+<p class="rule">標題與內文都用無襯線字體</p><p class="why">為什麼：中文襯線字體不適合簡報呈現</p><div class="pair" style="top:264px">
+<div><p class="demo-label">正確</p><div class="demo stage" style="height:208px"><div class="in" style="padding-top:40px"><p class="t">期末成果發表</p><p style="margin-top:8px">三組專題同學上台報告</p></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>標題與內文都是無襯線字體</p></div></div>
+<div><p class="wrong-label">錯誤</p><div class="demo demo-wrong stage" style="height:208px"><div class="in" style="padding-top:40px;font-family:'Songti TC','PMingLiU',serif"><p class="t">期末成果發表</p><p style="margin-top:8px">三組專題同學上台報告</p></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>標題與內文都是襯線字體</p></div></div>
+</div>
+    <p class="source">來源：字型、對比分區</p>
+    <span class="page-no">8</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/layouts/parallel-cards.md,wiki/layouts/step-flow.md,wiki/layouts/timeline.md">
+    <h1>先問：內容有先後嗎？</h1>
+<div class="rows">
+<div class="row"><div class="num"><span class="no-num">01</span></div><div class="tx"><h2>並列的重點</h2><p>用列點；標了編號也不算流程</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="20" y="6" width="160" height="20" fill="var(--bg)" /><rect x="20" y="34" width="160" height="20" fill="var(--bg)" /><rect x="20" y="62" width="160" height="20" fill="var(--bg)" /></svg></div></div>
+<div class="row"><div class="num"><span class="no-num">02</span></div><div class="tx"><h2>步驟或階段</h2><p>用步驟流程，步驟之間有向右箭頭</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="4" y="22" width="48" height="44" fill="var(--bg)" /><rect x="76" y="22" width="48" height="44" fill="var(--bg)" /><rect x="148" y="22" width="48" height="44" fill="var(--bg)" /><path d="M60 36l8 8-8 8" stroke="var(--heading)" stroke-width="3"/><path d="M132 36l8 8-8 8" stroke="var(--heading)" stroke-width="3"/></svg></div></div>
+<div class="row"><div class="num"><span class="no-num">03</span></div><div class="tx"><h2>里程碑</h2><p>用時間軸，由左至右、上下交錯</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><path d="M4 44h192" stroke="var(--heading)" stroke-width="3"/><circle cx="30" cy="44" r="6" fill="var(--heading)"/><rect x="12" y="10" width="36" height="20" fill="var(--bg)" /><circle cx="76" cy="44" r="6" fill="var(--heading)"/><rect x="58" y="58" width="36" height="20" fill="var(--bg)" /><circle cx="122" cy="44" r="6" fill="var(--heading)"/><rect x="104" y="10" width="36" height="20" fill="var(--bg)" /><circle cx="168" cy="44" r="6" fill="var(--heading)"/><rect x="150" y="58" width="36" height="20" fill="var(--bg)" /></svg></div></div>
+</div>
+    <p class="source">來源：並列卡片、步驟流程、時間軸</p>
+    <span class="page-no">9</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/layouts/side-by-side-contrast.md,wiki/layouts/comparison-table.md,wiki/layouts/parallel-cards.md,wiki/layouts/visual-text-split.md">
+    <h1>再問：要比較，還是配圖說明？</h1>
+<div class="rows four">
+<div class="row"><div class="num"><span class="no-num">01</span></div><div class="tx"><h2>評估一個做法的利弊</h2><p>用對比分區，優點、缺點分兩組</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="8" y="8" width="86" height="72" fill="var(--bg)" /><rect x="106" y="8" width="86" height="72" fill="var(--bg)" /><path d="M36 44l10 10 20-22M138 32l22 22M160 32l-22 22" stroke="var(--heading)" stroke-width="4"/></svg></div></div>
+<div class="row"><div class="num"><span class="no-num">02</span></div><div class="tx"><h2>比較競品，屬性都相同</h2><p>用比較表格，一格一格對照</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="10" y="4" width="180" height="80" fill="var(--bg)" /><path d="M10 30h180M10 57h180M70 4v80M130 4v80" stroke="var(--text)" stroke-width="1.33"/></svg></div></div>
+<div class="row"><div class="num"><span class="no-num">03</span></div><div class="tx"><h2>特點沒有完整對應</h2><p>不用表格，改用列點</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="20" y="6" width="160" height="20" fill="var(--bg)" /><rect x="20" y="34" width="160" height="20" fill="var(--bg)" /><rect x="20" y="62" width="160" height="20" fill="var(--bg)" /></svg></div></div>
+<div class="row"><div class="num"><span class="no-num">04</span></div><div class="tx"><h2>圖配說明</h2><p>用左右圖文，圖和文字分兩區</p></div><div class="demo mini"><svg width="200" height="88" viewBox="0 0 200 88"><rect x="8" y="8" width="86" height="72" fill="var(--bg)" /><path d="M24 66v-20M44 66v-36M64 66v-28" stroke="var(--heading)" stroke-width="10"/><rect x="106" y="16" width="86" height="12" fill="var(--bg)" /><rect x="106" y="38" width="86" height="12" fill="var(--bg)" /><rect x="106" y="60" width="56" height="12" fill="var(--bg)" /></svg></div></div>
+</div>
+    <p class="source">來源：對比分區、比較表格、並列卡片、左右圖文</p>
+    <span class="page-no">10</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/visual-hierarchy.md,wiki/principles/alignment-grid.md,wiki/components/callout-box.md,wiki/layouts/side-by-side-contrast.md">
+    <h1>同一份內容，改前與改後</h1>
+<div class="pair" style="top:160px">
+<div><p class="wrong-label">改前</p><div class="demo demo-wrong stage" style="height:252px"><div style="padding:8px"><div style="border:3px solid var(--heading);margin:0 0 8px 4px;width:460px;padding:2px 12px"><p style="font-weight:700;color:var(--heading)">期末市集</p></div><div style="border:3px solid var(--heading);margin:0 0 8px 72px;width:400px;padding:2px 12px"><p style="font-weight:700;color:var(--heading)">時間：週六下午</p></div><div style="border:3px solid var(--heading);margin:0 0 8px 24px;width:480px;padding:2px 12px"><p style="font-weight:700;color:var(--heading)">地點：操場</p></div><div style="border:3px solid var(--heading);margin:0 0 8px 130px;width:400px;padding:2px 12px"><p style="font-weight:700;color:var(--heading)">攤位報名週三截止</p></div></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>每一項都一樣重</p></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M11 11l14 14M25 11l-14 14" stroke="var(--heading)" stroke-width="4"/></svg><p>左緣各自不同</p></div></div>
+<div><p class="demo-label">改後</p><div class="demo stage" style="height:252px"><div class="in"><p class="t">期末市集</p><p>時間：週六下午</p><p>地點：操場</p><div class="k" style="margin-top:24px"><p>攤位報名週三截止</p></div></div></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>標題最大，重點有底框</p></div><div class="item"><svg width="36" height="36" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="var(--block)"/><path d="M10 18l6 6 10-12" stroke="var(--heading)" stroke-width="4"/></svg><p>文字貼齊同一條左緣</p></div></div>
+</div>
+    <p class="source">來源：視覺層級與降噪、對齊與網格、重點框、對比分區</p>
+    <span class="page-no">11</span>
+  </section>
+
+  <section class="slide" data-kind="content" data-sources="wiki/principles/visual-hierarchy.md,wiki/principles/consistency-repetition.md,wiki/layouts/parallel-cards.md,wiki/layouts/step-flow.md">
+    <h1>帶走三件事</h1>
+<div class="rows">
+<div class="row"><div class="num"><span class="no-num">01</span></div><div class="tx"><h2>讓重點凸顯</h2><p>弱化非重點，強調手法只留給重點</p></div></div>
+<div class="row"><div class="num"><span class="no-num">02</span></div><div class="tx"><h2>全份同一套規格</h2><p>字型、顏色、邊界、標題字級都一致</p></div></div>
+<div class="row"><div class="num"><span class="no-num">03</span></div><div class="tx"><h2>依內容選版面</h2><p>並列的重點用列點，步驟用步驟流程</p></div></div>
+</div>
+    <p class="source">來源：視覺層級與降噪、一致與重複、並列卡片、步驟流程</p>
+    <span class="page-no">12</span>
+  </section>
+
+</div>
+<script>
+  const check = new URLSearchParams(location.search).get('check') === '1';
+  const slides = [...document.querySelectorAll('section.slide')];
+  const deck = document.querySelector('.deck');
+  if (check) {
+    document.body.classList.add('check');
+  } else {
+    let i = 0;
+    const show = n => { i = Math.max(0, Math.min(slides.length - 1, n)); slides.forEach((s, k) => s.classList.toggle('active', k === i)); };
+    const fit = () => { const k = Math.min(innerWidth / 1280, innerHeight / 720); deck.style.transform = `scale(${k})`; };
+    addEventListener('resize', fit);
+    addEventListener('keydown', e => { if (['ArrowRight','PageDown',' '].includes(e.key)) show(i + 1); if (['ArrowLeft','PageUp'].includes(e.key)) show(i - 1); });
+    addEventListener('click', e => show(e.clientX > innerWidth / 2 ? i + 1 : i - 1));
+    fit(); show(0);
+  }
+</script>
+</body>
+</html>
