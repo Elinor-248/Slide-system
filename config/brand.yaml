@@ -1,0 +1,143 @@
+# ============================================================
+# 簡報品牌規則
+# 權限：只有我能修改。AI 只能讀，需要調整時寫進 wiki/open-questions.md
+# 分工：本檔放「不能違反的界線」；界線內怎麼用比較好，寫在 wiki/principles/
+# 標「建議」的數值是暫定值，之後可以改
+# ============================================================
+
+meta:
+  version: 1
+  updated: 2026-11-29   # v1.4：accent_text 底配白色圖示
+  canvas: {width_in: 13.333, height_in: 7.5, ratio: "16:9"}
+
+# ------------------------------------------------------------
+# 第 1 層：Token
+# ------------------------------------------------------------
+colors:
+  background:  {hex: "#FFFFFF", role: 頁面底色}
+  heading:     {hex: "#333333", role: 標題、小標題}
+  text:        {hex: "#696969", role: 內文}
+  accent:      {hex: "#EE7954", role: 強調形狀：底線、色條、圖示、圖表、框線；封面滿版底色}
+  accent_text: {hex: "#C9532F", role: 強調文字（只用在 24pt 以上）；章節編號方塊、白色圖示的底色}
+  block:       {hex: "#E5E5E5", role: 卡片、區塊底色}
+
+fonts:
+  primary:
+    family: "Noto Sans TC"          # 思源黑體
+    fallback: "Microsoft JhengHei"  # 微軟正黑體
+    use: 中英文全部
+
+type_scale_pt:
+  title:      {size: 42, weight: bold,    color: heading}
+  subheading: {size: 30, weight: bold,    color: heading}   # 列點的小標題
+  body:       {size: 28, min: 24, weight: regular, color: text, line_height: 1.4}
+  caption:    {size: 16, weight: regular, color: text}      # 建議：資料來源、註記
+
+spacing_pt:                 # 建議
+  sm: 8
+  md: 16
+  lg: 32
+  page_margin: 48           # 約 0.67 in，四邊安全邊距
+
+shapes:
+  corner_radius_pt: 8        # 圓角，全份一致（建議值）
+  border_width_pt: 1
+
+# 文字容量（以 page_margin 48pt 估算，供 wiki 版面頁設定文字上限）
+text_capacity:
+  full_width_chars_per_line: {body_28: 30, body_24: 36}
+  half_width_chars_per_line: {body_28: 14, body_24: 17}
+  body_lines_below_title:    {body_28: 9,  body_24: 10}
+
+# ------------------------------------------------------------
+# 第 2 層：搭配
+# ------------------------------------------------------------
+pairings:
+  - {background: background, heading: heading, text: text, accent: accent}   # 預設內容頁
+  - {background: block,      heading: heading, text: text, accent: accent}   # 區塊內
+  - {background: accent,     heading: heading, text: heading, accent: 無, only: 封面}   # 對比 4.51，封面文字一律 24pt 以上
+  - {background: accent_text, text: "#FFFFFF", icon: "#FFFFFF", only: "章節編號方塊、白色圖示"}   # 對比 4.41；數字 30pt 粗體
+
+forbidden_pairs:
+  - {foreground: accent, background: background, when: 文字, reason: "對比 2.8，文字改用 accent_text"}
+  - {foreground: accent, background: block,      when: 文字, reason: "對比 2.2，文字改用 accent_text"}
+  - {foreground: "#FFFFFF", background: accent,  when: "文字與圖示", reason: "對比 2.8，強調色上不放白字或白色圖示；改用 accent_text 當底色"}
+  - {foreground: text, background: block, when: "字級 < 24pt", reason: "對比 4.36，小字不夠清楚"}
+
+# 圖表專用色：不設。圖表用 accent 加灰階呈現
+
+# ------------------------------------------------------------
+# 第 3 層：分配（只放上限，細節在 wiki/principles/）
+# ------------------------------------------------------------
+allocation_limits:            # 建議值
+  accent_area_max: "10%"      # 單頁強調色面積上限（含 accent 與 accent_text）；封面例外
+  focal_points_max: 1         # 單頁焦點上限；強調色只能用在焦點上
+  colors_per_slide_max: 4     # 不含 accent_text
+
+# ------------------------------------------------------------
+# 第 4 層：硬規則（程式可檢查）
+# ------------------------------------------------------------
+hard_rules:
+  - id: H1
+    rule: 只能使用本檔列出的顏色
+  - id: H2
+    rule: 只能使用 primary 字型（缺字時才用 fallback）
+  - id: H3
+    rule: 內文不小於 24pt；caption 只用在資料來源與註記
+  - id: H4
+    rule: 不得出現 forbidden_pairs 中的組合
+  - id: H5
+    rule: 文字對比：24pt 以上 ≥ 3:1；24pt 以下 ≥ 4.5:1
+  - id: H6
+    rule: 所有元素不得超出 page_margin
+  - id: H7
+    rule: 強調色面積與焦點數不得超過 allocation_limits（封面例外）
+  - id: H8
+    rule: 圓角全份一致
+  - id: H9
+    rule: 不使用漸層、陰影、發光、模糊效果
+
+# ------------------------------------------------------------
+# 第 5 層：預設（待補）
+# ------------------------------------------------------------
+defaults:
+  content_slide: {background: background}
+  cover:
+    background: accent
+    title: {color: heading, size_pt: 42, weight: bold}
+    subtitle: {color: heading, min_size_pt: 24}
+    notes: 封面不放其他強調元素；白字禁止（見 forbidden_pairs）
+  chapter:
+    background: background
+    structure: 每個章節一列，由上到下排列；每列 = 編號方塊 + 灰色橫長方形，兩者緊貼成一個整體
+    number_square:
+      fill: accent_text
+      number: {color: "#FFFFFF", size_pt: 30, weight: bold, align: center}
+      size: 邊長等於橫長方形高度
+      corners: 左側兩角圓角，右側兩角直角
+    title_bar:
+      fill: block
+      text: {color: heading, size_pt: 30, weight: bold, align: left, padding_left_pt: 16}
+      width: 從方塊右側延伸到右側 page_margin
+      corners: 左側兩角直角，右側兩角圓角
+    row_height_pt: {default: 60, min: 48}
+    gap_square_to_bar_pt: 0        # 緊貼，不留縫
+    gap_between_rows_pt: 16
+    corner_radius: 依 shapes.corner_radius_pt（只用在整列的外側四角）
+    implementation: >
+      python-pptx 沒有「只圓兩個角」的現成設定時，可用 round2SameRect（同側圓角矩形）旋轉方向，
+      數字和標題另放文字框，避免文字跟著形狀旋轉
+    max_rows: {at_60pt: 5, at_48pt: 6}   # 超過就拆成兩頁
+    focal_rule: 整組章節列表視為一個焦點元素，不另加其他強調
+  # 強調手法的強弱順序：之後決定
+
+# ------------------------------------------------------------
+# 待確認
+# ------------------------------------------------------------
+open_issues:
+  - id: Q2
+    topic: 區塊在投影時的可見度
+    detail: block 和白底對比 1.26，投影機上可能偏淡。實際投影測試後再決定要不要加框線
+  - id: Q3
+    topic: 第 5 層預設
+    detail: 強調手法由弱到強的順序
